@@ -69,20 +69,23 @@ head(splotdata)
 
 The data include the extracted WorldClim and elevation information as well as the sampled species richness. Since we aim at making predictions for entire South America, we further need the WorldClim data for this area.
 
-```{r, message = FALSE, warning=FALSE}
+
+```{r, eval=FALSE}
 wc <- worldclim_global(var="bio",res = 10,path=tempdir())
 elev <- elevation_global(res = 10, path=tempdir())
 ```
 
-```{r, echo=FALSE}
-wc_exist = ifelse(exists("wc"), TRUE, FALSE)
+```{r, message=FALSE, warning=FALSE, echo=FALSE}
+try(wc <- worldclim_global(var="bio", res=10, path=tempdir()), silent=TRUE)
+try(elev <- elevation_global(res=10, path=tempdir()), silent=TRUE)
+
+wc_exist <- exists("wc") && exists("elev")
 ```
 
-```{r, message = FALSE, warning=FALSE, eval = wc_exist}
-predictors_sp <- crop(c(wc,elev),st_bbox(splotdata))
+```{r, message=FALSE, warning=FALSE, eval=wc_exist}
+predictors_sp <- crop(c(wc,elev), st_bbox(splotdata))
 names(predictors_sp) <- c(paste0("bio_",1:19),"elev")
 ```
-
 
 To get an impression on the spatial properties of the dataset, let's have a look on the spatial distribution of the vegetation plots in South America, plotted on top of a elevation model:
 
