@@ -1,6 +1,8 @@
 # Minimal ARM64 check workflow for pull requests
 # Uses GitHub-hosted ARM64 runner to validate the package on ARM architecture
 on:
+  push:
+    branches: [main, master]
   pull_request:
     branches: [main, master]
 
